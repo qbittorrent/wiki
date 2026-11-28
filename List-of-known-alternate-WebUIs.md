@@ -73,6 +73,10 @@ If you know of more, feel free to add a link to the repository along with a shor
 
   A minimal, phone-friendly replacement for the WebUI, built with React.
 
+- <https://github.com/kinopeer/kinopeer>
+
+  A WebUI built around movies and TV series: find a title in TMDB, pick a release found by Prowlarr and manage the downloads, shown with posters. A mobile-first PWA with a desktop layout. Each release ships it as a zip (qBittorrent 5.2.0 or later); it also runs with its own server.
+
 ### Boilerplates
 
 This is a list of boilerplate projects for starting to develop a new WebUI
