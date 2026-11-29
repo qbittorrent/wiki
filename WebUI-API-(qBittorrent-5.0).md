@@ -1895,8 +1895,8 @@ A torrent is imported asynchronously if it is:
 | ---------------- | --------------------------------------------------------------------------- |
 | 409              | Starting with v5.2.0: no torrents were added and none are pending           |
 | 415              | Torrent file is not valid                                                   |
-| 200              | < v5.2.0: all scenarios; v.5.2.0+: if torrent is added synchronously        |
-| 202              | Starting with v5.2.0, this is returned if a torrent is added asynchronously |
+| 200              | Before v5.2.0: all other scenarios; v5.2.0+: successful requests with `pending_count` equal to 0 |
+| 202              | Starting with v5.2.0: `pending_count` greater than 0; any pending item makes the whole request return 202, including successful uncached local-path and `file://` submissions |
 
 ### Add trackers to torrent ###
 
