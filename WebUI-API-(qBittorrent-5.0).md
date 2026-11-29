@@ -1893,6 +1893,7 @@ A torrent is imported asynchronously if it is:
 
 | HTTP Status Code | Scenario                                                                    |
 | ---------------- | --------------------------------------------------------------------------- |
+| 409              | Starting with v5.2.0: no torrents were added and none are pending           |
 | 415              | Torrent file is not valid                                                   |
 | 200              | < v5.2.0: all scenarios; v.5.2.0+: if torrent is added synchronously        |
 | 202              | Starting with v5.2.0, this is returned if a torrent is added asynchronously |
