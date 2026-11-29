@@ -143,10 +143,12 @@ Name: `login`
 
 **Returns:**
 
-| HTTP Status Code | Scenario                                               |
-| ---------------- | ------------------------------------------------------ |
-| 403              | User's IP is banned for too many failed login attempts |
-| 204              | All other scenarios                                    |
+| HTTP Status Code | Scenario                                                 |
+| ---------------- | -------------------------------------------------------- |
+| 401              | Login failure (v5.2.0+)                                  |
+| 403              | User's IP is banned for too many failed login attempts   |
+| 200              | Login success or failure (until v5.2.0; see `401` above) |
+| 204              | A successful login (v5.2.0+)                             |
 
 Upon success, the response will contain a cookie with your SID. You must supply the cookie whenever you want to perform an operation that requires authentication.
 
@@ -154,9 +156,9 @@ Example showing how to login and execute a command that requires authentication 
 
 ```sh
 $ curl -i --header 'Referer: http://localhost:8080' --data 'username=admin&password=adminadmin' http://localhost:8080/api/v2/auth/login
-HTTP/1.1 204 OK
+HTTP/1.1 204 No Content
+Content-Length: 0
 Content-Encoding:
-Content-Length: 3
 Content-Type: text/plain; charset=UTF-8
 Set-Cookie: SID=hBc7TxF76ERhvIw0jQQ4LZ7Z1jQUV0tQ; path=/
 $ curl http://localhost:8080/api/v2/torrents/info --cookie "SID=hBc7TxF76ERhvIw0jQQ4LZ7Z1jQUV0tQ"
