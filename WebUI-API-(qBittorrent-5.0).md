@@ -2890,7 +2890,9 @@ Parameters:
 
 ### Clone auto-downloading rule ###
 
-Name: `cloneRule`
+Clones an existing auto-downloading rule under a new name. The cloned rule is disabled, and its `previouslyMatchedEpisodes` and `lastMatch` fields are cleared.
+
+Name: `cloneRule` (since WebAPI v2.15.4)
 
 Parameters:
 
