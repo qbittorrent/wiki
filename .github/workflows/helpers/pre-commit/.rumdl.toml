@@ -25,3 +25,6 @@ allow-preamble = true
 
 [MD046]
 style = "fenced"
+
+[MD076]
+allow-loose-continuation = true
