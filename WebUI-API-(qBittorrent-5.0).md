@@ -1832,17 +1832,13 @@ Content-Disposition: form-data; name="category"
 
 movies
 -----------------------------6688794727912
-Content-Disposition: form-data; name="skip_checking"
+Content-Disposition: form-data; name="stopped"
 
 true
 -----------------------------6688794727912
-Content-Disposition: form-data; name="paused"
+Content-Disposition: form-data; name="contentLayout"
 
-true
------------------------------6688794727912
-Content-Disposition: form-data; name="root_folder"
-
-true
+Subfolder
 -----------------------------6688794727912--
 ```
 
@@ -1885,24 +1881,38 @@ A torrent is imported asynchronously if it is:
 - A non-`file://` URL pointing at a `.torrent` file (e.g., an HTTP URL)
 - Search-plugin page URL with a downloader
 
-| Property                                             | Type    | Description                                                                         |
-| ---------------------------------------------------- | ------- | ----------------------------------------------------------------------------------- |
-| `urls`                                               | string  | URLs separated with newlines                                                        |
-| `torrents`                                           | raw     | Raw data of torrent file. `torrents` can be presented multiple times.               |
-| `savepath` _optional_                                | string  | Download folder                                                                     |
-| `category` _optional_                                | string  | Category for the torrent                                                            |
-| `tags` _optional_                                    | string  | Tags for the torrent, split by ','                                                  |
-| `skip_checking` _optional_                           | string  | Skip hash checking. Possible values are `true`, `false` (default)                   |
-| `paused` _optional_                                  | string  | Add torrents in the paused state. Possible values are `true`, `false` (default)     |
-| `root_folder` _optional_                             | string  | Create the root folder. Possible values are `true`, `false`, unset (default)        |
-| `rename` _optional_                                  | string  | Rename torrent                                                                      |
-| `upLimit` _optional_                                 | integer | Set torrent upload speed limit. Unit in bytes/second                                |
-| `dlLimit` _optional_                                 | integer | Set torrent download speed limit. Unit in bytes/second                              |
-| `ratioLimit` _optional_ <sup>since 2.8.1</sup>       | float   | Set torrent share ratio limit                                                       |
-| `seedingTimeLimit` _optional_ <sup>since 2.8.1</sup> | integer | Set torrent seeding time limit. Unit in minutes                                     |
-| `autoTMM` _optional_                                 | bool    | Whether Automatic Torrent Management should be used                                 |
-| `sequentialDownload` _optional_                      | string  | Enable sequential download. Possible values are `true`, `false` (default)           |
-| `firstLastPiecePrio` _optional_                      | string  | Prioritize download first last piece. Possible values are `true`, `false` (default) |
+| Property                                             | Type    | Description                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `urls`                                               | string  | URLs separated with newlines                                                                                                                                                                                                                                                                     |
+| `torrents`                                           | raw     | Raw data of torrent file. `torrents` can be presented multiple times.                                                                                                                                                                                                                            |
+| `savepath` _optional_                                | string  | Download folder. Ignored when Automatic Torrent Management is used (see `autoTMM`)                                                                                                                                                                                                               |
+| `downloadPath` _optional_                            | string  | Folder for the torrent's files while it is incomplete. Ignored when `useDownloadPath` is `false`, and when Automatic Torrent Management is used                                                                                                                                                  |
+| `useDownloadPath` _optional_                         | bool    | Whether to keep the files in `downloadPath` while the torrent is incomplete. Unset: `true` if `downloadPath` is given, otherwise the global setting. Ignored when Automatic Torrent Management is used                                                                                           |
+| `category` _optional_                                | string  | Category for the torrent                                                                                                                                                                                                                                                                         |
+| `tags` _optional_                                    | string  | Tags for the torrent, split by ','                                                                                                                                                                                                                                                               |
+| `skip_checking` _optional_                           | string  | Skip hash checking. Possible values are `true`, `false` (default). Removed in 2.16.0: use `seedMode`                                                                                                                                                                                             |
+| `seedMode` _optional_ <sup>since 2.16.0</sup>        | bool    | Add the torrent as complete, without checking its files. Possible values are `true`, `false` (default)                                                                                                                                                                                           |
+| `stopped` _optional_                                 | bool    | Add torrents in the stopped state. Unset: the global setting                                                                                                                                                                                                                                     |
+| `stopCondition` _optional_                           | string  | When to stop the torrent after it is added. Possible values are `None`, `MetadataReceived`, `FilesChecked`. Unset: the global setting                                                                                                                                                            |
+| `contentLayout` _optional_                           | string  | Layout of the torrent's content. Possible values are `Original`, `Subfolder`, `NoSubfolder`. Unset: the global setting                                                                                                                                                                           |
+| `rename` _optional_                                  | string  | Rename torrent                                                                                                                                                                                                                                                                                   |
+| `upLimit` _optional_                                 | integer | Set torrent upload speed limit. Unit in bytes/second                                                                                                                                                                                                                                             |
+| `dlLimit` _optional_                                 | integer | Set torrent download speed limit. Unit in bytes/second                                                                                                                                                                                                                                           |
+| `ratioLimit` _optional_ <sup>since 2.8.1</sup>       | float   | Set torrent share ratio limit                                                                                                                                                                                                                                                                    |
+| `seedingTimeLimit` _optional_ <sup>since 2.8.1</sup> | integer | Set torrent seeding time limit. Unit in minutes                                                                                                                                                                                                                                                  |
+| `inactiveSeedingTimeLimit` _optional_                | integer | Set torrent inactive seeding time limit. Unit in minutes                                                                                                                                                                                                                                         |
+| `shareLimitsMode` _optional_ <sup>since 2.16.2</sup> | string  | How the share limits combine. Possible values are `Default`, `MatchAny`, `MatchAll`                                                                                                                                                                                                              |
+| `shareLimitAction` _optional_                        | string  | Action taken when a share limit is reached. Possible values are `Default`, `Stop`, `Remove`, `RemoveWithContent`, `EnableSuperSeeding`                                                                                                                                                           |
+| `autoTMM` _optional_                                 | bool    | Whether Automatic Torrent Management should be used. When `true`, the torrent's folders come from its category (or the global settings), and `savepath`, `downloadPath` and `useDownloadPath` are ignored. Unset: `false` if `savepath` or `downloadPath` is given, otherwise the global setting |
+| `sequentialDownload` _optional_                      | string  | Enable sequential download. Possible values are `true`, `false` (default)                                                                                                                                                                                                                        |
+| `firstLastPiecePrio` _optional_                      | string  | Prioritize download first last piece. Possible values are `true`, `false` (default)                                                                                                                                                                                                              |
+| `forced` _optional_ <sup>since 2.11.4</sup>          | bool    | Add the torrent in forced mode, ignoring the queue limits. Possible values are `true`, `false` (default)                                                                                                                                                                                         |
+| `addToTopOfQueue` _optional_                         | bool    | Add the torrent at the top of the queue. Unset: the global setting                                                                                                                                                                                                                               |
+| `filePriorities` _optional_ <sup>since 2.11.9</sup>  | string  | File priorities, split by ',', one per file in the torrent's file order (see [file priority](#set-file-priority) for the values). Only for a single URL whose metadata was already retrieved with `torrents/fetchMetadata` or `torrents/parseMetadata`                                           |
+| `downloader` _optional_ <sup>since 2.13.1</sup>      | string  | Name of the search plugin that downloads `urls`                                                                                                                                                                                                                                                  |
+| `ssl_certificate` _optional_                         | string  | Certificate for an SSL torrent, in PEM format                                                                                                                                                                                                                                                    |
+| `ssl_private_key` _optional_                         | string  | Private key for an SSL torrent, in PEM format                                                                                                                                                                                                                                                    |
+| `ssl_dh_params` _optional_                           | string  | Diffie-Hellman parameters for an SSL torrent, in PEM format                                                                                                                                                                                                                                      |
 
 **Returns:**
 
