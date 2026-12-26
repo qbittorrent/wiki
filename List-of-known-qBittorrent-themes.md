@@ -37,6 +37,11 @@ See [How to use custom UI themes](https://github.com/qbittorrent/qBittorrent/wik
 
   Look and feel of qBittorrent 4.3.X.
 
+- <https://github.com/AndreiVernon/legacy-4.3.8-qBittorrent>
+
+  Look and feel of qBittorrent 4.3.X. \
+  Fork of Bluewave2's legacy theme with more accurate colors, icons, and row selection.
+
 - <https://github.com/catppuccin/qbittorrent>
 
   Soothing pastel theme for qBittorrent
