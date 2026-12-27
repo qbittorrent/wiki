@@ -22,7 +22,8 @@ sudo apt install build-essential cmake git ninja-build pkg-config libboost-dev l
 qBittorrent uses the Qt framework as the basis for its GUI.
 
 - qBittorrent 5.1.x requires at least Qt 6.5.0.
-- At the time of writing, the current `master` branch requires at least Qt 6.6.0.
+- qBittorrent 5.2.x and 5.3.x require at least Qt 6.6.0.
+- At the time of writing, the current `master` branch requires at least Qt 6.10.0.
 
 Many distributions, in particular Debian, Ubuntu (especially LTS releases), and their derivatives don't provide up-to-date Qt packages in their repositories or are very slow in updating them.
 In such cases, you must get them from somewhere else, such as the official installer from the [Qt website](https://www.qt.io/download-qt-installer) (unfortunately, this method requires the creation of an account, but you can just use a throwaway email), or a PPA you trust in the case of Ubuntu and other distributions that support that installation method.
@@ -47,6 +48,7 @@ but the version may not be the most recent or exactly the one you want.
 
 Alternatively, you can compile `libtorrent` yourself. qBittorrent 4.2.x and above requires the 1.2.x series(*).
 qBittorrent 4.4.x requires minimum libtorrent 1.2.14 or 2.0.4.
+qBittorrent 5.0.x and above requires minimum libtorrent 1.2.19 or 2.0.10.
 
 ```bash
 git clone --recurse-submodules https://github.com/arvidn/libtorrent.git

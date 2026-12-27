@@ -296,16 +296,21 @@ Possible fields:
 | `temp_path_enabled`                      | bool    | True if folder for incomplete torrents is enabled                                                                                                                                                                                                                             |
 | `temp_path`                              | string  | Path for incomplete torrents, separated by slashes                                                                                                                                                                                                                            |
 | `scan_dirs`                              | object  | Property: directory to watch for torrent files, value: where torrents loaded from this directory should be downloaded to (see list of possible values below). Slashes are used as path separators; multiple key/value pairs can be specified                                  |
-| `export_dir`                             | string  | Path to directory to copy .torrent files to. Slashes are used as path separators                                                                                                                                                                                              |
-| `export_dir_fin`                         | string  | Path to directory to copy .torrent files of completed downloads to. Slashes are used as path separators                                                                                                                                                                       |
+| `export_dir`                             | string  | Path to directory to copy .torrent files to. Slashes are used as path separators. Removed in 2.16.0: use `torrent_files_backup_dir`                                                                                                                                           |
+| `export_dir_fin`                         | string  | Path to directory to copy .torrent files of completed downloads to. Slashes are used as path separators. Removed in 2.16.0: use `torrent_files_finished_backup_dir`                                                                                                           |
+| `torrent_files_backup_enabled`           | bool    | For API ≥ v2.16.0: True if backup copies of .torrent files should be saved                                                                                                                                                                                                    |
+| `torrent_files_backup_dir`               | string  | For API ≥ v2.16.0: Path to directory to save backup copies of .torrent files to                                                                                                                                                                                               |
+| `torrent_files_finished_backup_dir`      | string  | For API ≥ v2.16.0: Path to directory to move backup copies of .torrent files to when torrents are finished. Only used if `torrent_files_finished_backup_dir_enabled` (bool) is `true`                                                                                         |
+| `remove_torrent_file_backup`             | bool    | For API ≥ v2.16.0: True if the backup copy of the .torrent file should be removed when removing the torrent                                                                                                                                                                   |
 | `mail_notification_enabled`              | bool    | True if e-mail notification should be enabled                                                                                                                                                                                                                                 |
 | `mail_notification_sender`               | string  | e-mail where notifications should originate from                                                                                                                                                                                                                              |
 | `mail_notification_email`                | string  | e-mail to send notifications to                                                                                                                                                                                                                                               |
 | `mail_notification_smtp`                 | string  | smtp server for e-mail notifications                                                                                                                                                                                                                                          |
-| `mail_notification_ssl_enabled`          | bool    | True if smtp server requires SSL connection                                                                                                                                                                                                                                   |
+| `mail_notification_ssl_enabled`          | bool    | True if smtp server requires SSL connection. Removed in 2.16.0: use `mail_notification_encryption_type`                                                                                                                                                                       |
+| `mail_notification_encryption_type`      | string  | For API ≥ v2.16.0: Encryption used to connect to the smtp server. Possible values are `None`, `STARTTLS`, `SMTPS`                                                                                                                                                             |
 | `mail_notification_auth_enabled`         | bool    | True if smtp server requires authentication                                                                                                                                                                                                                                   |
 | `mail_notification_username`             | string  | Username for smtp authentication                                                                                                                                                                                                                                              |
-| `mail_notification_password`             | string  | Password for smtp authentication                                                                                                                                                                                                                                              |
+| `mail_notification_password`             | string  | Password for smtp authentication. For API ≥ v2.17.0: not readable, write-only                                                                                                                                                                                                 |
 | `autorun_enabled`                        | bool    | True if external program should be run after torrent has finished downloading                                                                                                                                                                                                 |
 | `autorun_program`                        | string  | Program path/name/arguments to run if `autorun_enabled` is enabled; path is separated by slashes; you can use `%f` and `%n` arguments, which will be expanded by qBittorrent as path_to_torrent_file and torrent_name (from the GUI; not the .torrent file name) respectively |
 | `queueing_enabled`                       | bool    | True if torrent queuing is enabled                                                                                                                                                                                                                                            |
@@ -353,7 +358,7 @@ Possible fields:
 | `proxy_peer_connections`                 | bool    | True if peer and web seed connections should be proxified; this option will have any effect only in qBittorrent built against libtorrent version 0.16.X and higher                                                                                                            |
 | `proxy_auth_enabled`                     | bool    | True proxy requires authentication; doesn't apply to SOCKS4 proxies                                                                                                                                                                                                           |
 | `proxy_username`                         | string  | Username for proxy authentication                                                                                                                                                                                                                                             |
-| `proxy_password`                         | string  | Password for proxy authentication                                                                                                                                                                                                                                             |
+| `proxy_password`                         | string  | Password for proxy authentication. For API ≥ v2.17.0: not readable, write-only                                                                                                                                                                                                |
 | `proxy_torrents_only`                    | bool    | True if proxy is only used for torrents                                                                                                                                                                                                                                       |
 | `ip_filter_enabled`                      | bool    | True if external IP filter should be enabled                                                                                                                                                                                                                                  |
 | `ip_filter_path`                         | string  | Path to IP filter file (.dat, .p2p, .p2b files are supported); path is separated by slashes                                                                                                                                                                                   |
@@ -384,7 +389,7 @@ Possible fields:
 | `dyndns_enabled`                         | bool    | True if server DNS should be updated dynamically                                                                                                                                                                                                                              |
 | `dyndns_service`                         | integer | See list of possible values here below                                                                                                                                                                                                                                        |
 | `dyndns_username`                        | string  | Username for DDNS service                                                                                                                                                                                                                                                     |
-| `dyndns_password`                        | string  | Password for DDNS service                                                                                                                                                                                                                                                     |
+| `dyndns_password`                        | string  | Password for DDNS service. For API ≥ v2.17.0: not readable, write-only                                                                                                                                                                                                        |
 | `dyndns_domain`                          | string  | Your DDNS domain name                                                                                                                                                                                                                                                         |
 | `rss_refresh_interval`                   | integer | RSS refresh interval                                                                                                                                                                                                                                                          |
 | `rss_max_articles_per_feed`              | integer | Max stored articles per RSS feed                                                                                                                                                                                                                                              |
@@ -553,7 +558,6 @@ Example:
     "dont_count_slow_torrents": false,
     "dyndns_domain": "changeme.dyndns.org",
     "dyndns_enabled": false,
-    "dyndns_password": "",
     "dyndns_service": 0,
     "dyndns_username": "",
     "embedded_tracker_port": 9000,
@@ -564,8 +568,6 @@ Example:
     "enable_piece_extent_affinity": false,
     "enable_upload_suggestions": false,
     "encryption": 0,
-    "export_dir": "/home/user/Downloads/all",
-    "export_dir_fin": "/home/user/Downloads/completed",
     "file_pool_size": 40,
     "incomplete_files_ext": false,
     "ip_filter_enabled": false,
@@ -580,10 +582,9 @@ Example:
     "mail_notification_auth_enabled": false,
     "mail_notification_email": "",
     "mail_notification_enabled": false,
-    "mail_notification_password": "",
+    "mail_notification_encryption_type": "SMTPS",
     "mail_notification_sender": "qBittorrent_notification@example.com",
     "mail_notification_smtp": "smtp.changeme.com",
-    "mail_notification_ssl_enabled": false,
     "mail_notification_username": "",
     "max_active_downloads": 3,
     "max_active_torrents": 5,
@@ -603,7 +604,6 @@ Example:
     "preallocate_all": false,
     "proxy_auth_enabled": false,
     "proxy_ip": "0.0.0.0",
-    "proxy_password": "",
     "proxy_peer_connections": false,
     "proxy_port": 8080,
     "proxy_torrents_only": false,
@@ -625,7 +625,7 @@ Example:
     "scan_dirs":
     {
         "/home/user/Downloads/incoming/games": 0,
-        "/home/user/Downloads/incoming/movies": 1,
+        "/home/user/Downloads/incoming/movies": 1
     },
     "schedule_from_hour": 8,
     "schedule_from_min": 0,

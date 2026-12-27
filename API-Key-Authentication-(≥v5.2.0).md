@@ -15,6 +15,10 @@ API keys are 32 characters long. They start with the prefix `qbt_` followed by 2
 
 Specify the key in the `Authorization` header using a scheme of `Bearer`. For example: `Authorization: Bearer <API_KEY>`.
 
+Starting from WebAPI v2.17.0, the key can also be specified in the `X-API-Key` header. For example: `X-API-Key: <API_KEY>`.
+
+Starting from WebAPI v2.17.0, requests with an invalid API key, or with any API key when none is configured, are rejected with `401 Unauthorized`.
+
 ## Generate
 
 To generate an API key:
